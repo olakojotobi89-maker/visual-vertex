@@ -190,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
      Scroll reveal
   ----------------------------------------------------- */
   const revealTargets = document.querySelectorAll(
-    ".about-card, .service-card, .portfolio-card, .mission-card, .contact-item, .why-item, .stat-card"
+    ".about-card, .service-card, .portfolio-card, .mission-card, .contact-item, .why-item, .stat-card, .fact"
   );
 
   if (revealTargets.length) {

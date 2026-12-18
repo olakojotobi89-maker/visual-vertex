@@ -672,13 +672,21 @@ body.menu-open {
   position: relative;
   overflow: hidden;
   background-color: var(--black);
-  background-image:
-    linear-gradient(rgba(13, 14, 17, 0.68), rgba(13, 14, 17, 0.68)),
-    url("../assets/images/visual.jpg");
-  background-position: center;
-  background-size: cover;
   padding-block: clamp(40px, 6vw, 88px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -3%;
+  background:
+    linear-gradient(rgba(13, 14, 17, 0.68), rgba(13, 14, 17, 0.68)),
+    url("../assets/images/visual.jpg") center / cover no-repeat;
+  transform-origin: center;
+  animation: hero-cinematic-zoom 18s ease-in-out infinite alternate;
+  pointer-events: none;
 }
 
 /* very quiet engineering-grid texture */
@@ -693,6 +701,7 @@ body.menu-open {
   -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
   pointer-events: none;
+  z-index: 1;
 }
 
 .hero-grid {
@@ -765,6 +774,90 @@ body.menu-open {
 @media (min-width: 992px) {
   .hero-grid {
     grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+/* Premium hero entrance motion */
+.hero-copy > .eyebrow {
+  animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards;
+}
+
+.hero h1 span {
+  animation: hero-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.hero h1 span:nth-child(1) {
+  animation-delay: 0.28s;
+}
+
+.hero h1 span:nth-child(2) {
+  animation-delay: 0.42s;
+}
+
+.hero h1 span:nth-child(3) {
+  animation-delay: 0.56s;
+}
+
+.hero-lead {
+  animation: hero-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.72s backwards;
+}
+
+.hero .btn-row a {
+  animation: hero-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.88s backwards;
+  transition:
+    background var(--t),
+    border-color var(--t),
+    color var(--t),
+    transform var(--t);
+}
+
+.hero .btn-row a:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.hero .btn-row a:hover {
+  transform: translateY(-2px);
+}
+
+.hero-media img {
+  animation: hero-logo-float 7s ease-in-out 1.2s infinite;
+  will-change: transform;
+}
+
+@keyframes hero-cinematic-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-logo-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::after,
+  .hero-copy > .eyebrow,
+  .hero h1 span,
+  .hero-lead,
+  .hero .btn-row a,
+  .hero-media img {
+    animation: none;
+  }
+
+  .hero .btn-row a,
+  .hero-media img {
+    transform: none;
   }
 }
 
@@ -1041,6 +1134,55 @@ body.menu-open {
 @media (min-width: 992px) {
   .portfolio-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.featured-work-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--black);
+  background-image:
+    linear-gradient(rgba(13, 14, 17, 0.68), rgba(13, 14, 17, 0.68)),
+    url("../assets/images/Animated%20Visual.gif");
+  background-position: center;
+  background-size: cover;
+  border-block: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.featured-work-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.featured-work-hero .section-head h2 {
+  color: var(--white);
+}
+
+.featured-work-hero .section-head p,
+.featured-work-hero .portfolio-note {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.featured-work-hero .portfolio-note {
+  border-left-color: var(--red-on-dark);
+}
+
+.featured-work-hero .portfolio-card {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 639.98px) {
+  .featured-work-hero {
+    background-position: center 42%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-work-hero {
+    background-image:
+      linear-gradient(rgba(13, 14, 17, 0.68), rgba(13, 14, 17, 0.68)),
+      url("../images/project-ai.jpg");
   }
 }
 
