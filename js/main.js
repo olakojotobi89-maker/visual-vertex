@@ -29,23 +29,23 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const closeMenu = (restoreFocus = false) => {
-    navLinks?.classList.remove("active");
-    menuBtn?.classList.remove("active");
+    navLinks?.classList.remove("active", "is-open");
+    menuBtn?.classList.remove("active", "is-open");
     menuBtn?.setAttribute("aria-expanded", "false");
     menuBtn?.setAttribute("aria-label", "Open navigation");
     navLinks?.setAttribute("aria-hidden", "true");
-    overlay.classList.remove("show");
+    overlay.classList.remove("show", "is-visible");
     body.classList.remove("menu-open");
     if (restoreFocus) menuBtn?.focus();
   };
 
   const openMenu = () => {
-    navLinks?.classList.add("active");
-    menuBtn?.classList.add("active");
+    navLinks?.classList.add("active", "is-open");
+    menuBtn?.classList.add("active", "is-open");
     menuBtn?.setAttribute("aria-expanded", "true");
     menuBtn?.setAttribute("aria-label", "Close navigation");
     navLinks?.setAttribute("aria-hidden", "false");
-    overlay.classList.add("show");
+    overlay.classList.add("show", "is-visible");
     body.classList.add("menu-open");
     navLinks?.querySelector("a")?.focus();
   };
@@ -80,10 +80,11 @@ document.addEventListener("DOMContentLoaded", () => {
      Sticky header
   ----------------------------------------------------- */
   const onScrollHeader = () => {
+    if (!header) return;
     if (window.scrollY > 40) {
-      header.classList.add("scrolled");
+      header.classList.add("scrolled", "is-scrolled");
     } else {
-      header.classList.remove("scrolled");
+      header.classList.remove("scrolled", "is-scrolled");
     }
   };
   onScrollHeader();
@@ -196,13 +197,13 @@ document.addEventListener("DOMContentLoaded", () => {
     revealTargets.forEach((el) => el.classList.add("reveal"));
 
     if (!("IntersectionObserver" in window)) {
-      revealTargets.forEach((el) => el.classList.add("in-view"));
+      revealTargets.forEach((el) => el.classList.add("is-in"));
     } else {
       const revealObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add("in-view");
+              entry.target.classList.add("is-in");
               revealObserver.unobserve(entry.target);
             }
           });

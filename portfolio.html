@@ -2,24 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio | Visual Vertex Technology Company</title>
-  <meta name="description" content="Explore Visual Vertex Technology Company's portfolio of software, cybersecurity, cloud, AI and data analytics work.">
-  <meta name="keywords" content="Visual Vertex Technology Company portfolio, projects, case studies, software development, cybersecurity, artificial intelligence, cloud solutions">
+  <meta name="description" content="Explore concept and demonstration projects across software, cybersecurity, cloud, AI and data analytics from Visual Vertex Technology Company.">
   <meta name="author" content="Visual Vertex Technology Company">
   <link rel="canonical" href="https://www.visualvertextechnologycompany.com.ng/portfolio.html">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Visual Vertex Technology Company">
+  <meta property="og:locale" content="en_NG">
   <meta property="og:title" content="Portfolio | Visual Vertex Technology Company">
-  <meta property="og:description" content="Software, cybersecurity, cloud, AI and data analytics projects delivered by Visual Vertex Technology Company.">
-  <meta property="og:image" content="https://www.visualvertextechnologycompany.com.ng/favicon/android-chrome-512x512.png">
+  <meta property="og:description" content="Explore concept and demonstration projects across software, cybersecurity, cloud, AI and data analytics from Visual Vertex Technology Company.">
   <meta property="og:url" content="https://www.visualvertextechnologycompany.com.ng/portfolio.html">
+  <meta property="og:image" content="https://www.visualvertextechnologycompany.com.ng/images/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Visual Vertex Technology Company — Innovate. Secure. Empower.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Portfolio | Visual Vertex Technology Company">
-  <meta name="twitter:description" content="Explore software, cybersecurity, cloud, AI and data analytics projects by Visual Vertex Technology Company.">
-  <meta name="twitter:image" content="https://www.visualvertextechnologycompany.com.ng/favicon/android-chrome-512x512.png">
+  <meta name="twitter:description" content="Explore concept and demonstration projects across software, cybersecurity, cloud, AI and data analytics from Visual Vertex Technology Company.">
+  <meta name="twitter:image" content="https://www.visualvertextechnologycompany.com.ng/images/og-cover.png">
 
   <script type="application/ld+json">
     {
@@ -32,25 +34,64 @@
           "url": "https://www.visualvertextechnologycompany.com.ng/",
           "logo": "https://www.visualvertextechnologycompany.com.ng/images/logo.png",
           "email": "visualvertextechnologycompany@gmail.com",
-          "description": "Visual Vertex Technology Company is a technology company providing software development, cybersecurity, cloud solutions, artificial intelligence, data analytics and IT consulting."
+          "slogan": "Innovate. Secure. Empower.",
+          "description": "Visual Vertex Technology Company is a technology company providing software development, cybersecurity, cloud solutions, artificial intelligence, data analytics and IT consulting.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Ibadan",
+            "addressRegion": "Oyo State",
+            "addressCountry": "NG"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "visualvertextechnologycompany@gmail.com",
+            "availableLanguage": "English"
+          },
+          "knowsAbout": [
+            "Software Development",
+            "Cybersecurity",
+            "Cloud Solutions",
+            "Artificial Intelligence",
+            "Data Analytics",
+            "IT Consulting"
+          ]
         },
         {
-          "@type": "WebPage",
+          "@type": "CollectionPage",
           "@id": "https://www.visualvertextechnologycompany.com.ng/portfolio.html#webpage",
           "name": "Portfolio | Visual Vertex Technology Company",
           "url": "https://www.visualvertextechnologycompany.com.ng/portfolio.html",
-          "description": "Explore Visual Vertex Technology Company's portfolio of software, cybersecurity, cloud, AI and data analytics projects delivered for our clients.",
+          "description": "Concept and demonstration projects across software, cybersecurity, cloud, AI and data analytics from Visual Vertex Technology Company.",
+          "isPartOf": {
+            "@id": "https://www.visualvertextechnologycompany.com.ng/#website"
+          },
           "publisher": {
             "@id": "https://www.visualvertextechnologycompany.com.ng/#organization"
           }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.visualvertextechnologycompany.com.ng/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Portfolio",
+              "item": "https://www.visualvertextechnologycompany.com.ng/portfolio.html"
+            }
+          ]
         }
       ]
     }
   </script>
 
-  <meta name="theme-color" content="#12141a">
-
-  <!-- Favicons -->
+  <meta name="theme-color" content="#0d0e11">
   <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
@@ -59,244 +100,210 @@
   <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-  <!-- Styles -->
+  <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-var.woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- ================= Header ================= -->
-  <header id="header">
+  <header class="site-header">
     <div class="container">
-      <nav>
-        <a href="index.html" class="logo">
-          <img src="images/logo.png" alt="Visual Vertex Technology Company">
-        </a>
-
-        <ul class="nav-links" id="mobile-nav">
-          <li><a href="index.html#hero">Home</a></li>
+      <nav aria-label="Main">
+        <a class="logo" href="index.html" aria-label="Visual Vertex Technology Company — home"><img src="images/logo.png" alt="Visual Vertex Technology Company" width="500" height="500"></a>
+        <ul class="nav-links" id="site-nav">
+          <li><a href="index.html">Home</a></li>
           <li><a href="index.html#about">About</a></li>
           <li><a href="index.html#services">Services</a></li>
-          <li><a href="portfolio.html" class="active">Portfolio</a></li>
+          <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
           <li><a href="index.html#contact">Contact</a></li>
+          <li class="nav-cta-mobile"><a href="index.html#contact">Get in touch</a></li>
         </ul>
-
-        <div class="header-actions">
-          <a href="index.html#contact" class="btn-primary">
-            Get In Touch
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-
-          <button class="menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
+        <a class="btn-primary header-cta" href="index.html#contact">Get in touch</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
       </nav>
     </div>
   </header>
+  <div class="nav-overlay" aria-hidden="true"></div>
 
-  <main>
-    <!-- ================= Page banner ================= -->
-    <section id="page-banner">
-      <div class="container">
-        <div class="section-heading section-on-dark">
-          <span class="section-tag">Our Work</span>
-          <h1>Our Technology Portfolio</h1>
-          <p>A closer look at software, security, cloud, AI and data project examples from Visual Vertex Technology Company.</p>
+  <main id="main">
+    <section class="pf-hero">
+      <div class="container pf-hero-grid">
+        <div>
+          <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Portfolio</li></ol></nav>
+          <h1>Our technology <span class="accent">portfolio</span></h1>
+          <p class="pf-lead">A closer look at software, security, cloud, AI and data project concepts from Visual Vertex Technology Company.</p>
         </div>
+        <dl class="pf-stats">
+          <div><dt>Concept projects</dt><dd>8</dd></div>
+          <div><dt>Categories</dt><dd>5</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- ================= Filters ================= -->
-    <section id="portfolio-filters">
+    <section class="pf-section">
       <div class="container">
-        <div class="portfolio-filter-bar" role="group" aria-label="Filter portfolio projects">
-          <button class="btn-secondary filter-btn active" data-filter="all">All Projects</button>
-          <button class="btn-secondary filter-btn" data-filter="software">Software</button>
-          <button class="btn-secondary filter-btn" data-filter="cybersecurity">Cybersecurity</button>
-          <button class="btn-secondary filter-btn" data-filter="ai">Artificial Intelligence</button>
-          <button class="btn-secondary filter-btn" data-filter="cloud">Cloud</button>
-          <button class="btn-secondary filter-btn" data-filter="data">Data Analytics</button>
+        <p class="pf-notice"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-info"/></svg><span><strong>Concept &amp; demonstration work.</strong> The projects below illustrate the kind of solutions we plan and build. They are not client case studies, and no client results are implied.</span></p>
+
+        <div class="pf-toolbar">
+          <div class="filter-bar pf-filters" role="group" aria-label="Filter projects by category"><button type="button" class="filter-btn pf-filter" data-filter="all" aria-pressed="true">All projects<span class="pf-count">8</span></button><button type="button" class="filter-btn pf-filter" data-filter="software" aria-pressed="false">Software<span class="pf-count">2</span></button><button type="button" class="filter-btn pf-filter" data-filter="cybersecurity" aria-pressed="false">Cybersecurity<span class="pf-count">2</span></button><button type="button" class="filter-btn pf-filter" data-filter="ai" aria-pressed="false">Artificial Intelligence<span class="pf-count">2</span></button><button type="button" class="filter-btn pf-filter" data-filter="cloud" aria-pressed="false">Cloud<span class="pf-count">1</span></button><button type="button" class="filter-btn pf-filter" data-filter="data" aria-pressed="false">Data Analytics<span class="pf-count">1</span></button></div>
+          <p class="filter-status pf-status" role="status" aria-live="polite">Showing 8 projects</p>
         </div>
-      </div>
-    </section>
 
-    <!-- ================= Portfolio grid ================= -->
-    <section id="portfolio">
-      <div class="container">
-        <div class="portfolio-grid">
-
-          <div class="portfolio-card" data-category="software">
-            <div class="portfolio-media">
-              <img src="images/project-enterprise.jpg" alt="Enterprise management software interface" loading="lazy">
-            </div>
-            <div class="portfolio-content">
-              <span>Software Engineering</span>
+        <h2 class="visually-hidden">Projects</h2>
+        <div class="pf-grid">
+          <article class="portfolio-card pf-card" data-category="software">
+            <div class="pf-media"><img src="images/project-enterprise.jpg" alt="Illustration of an enterprise analytics interface on a laptop" width="768" height="512" loading="lazy"><span class="pf-badge">Concept project</span></div>
+            <div class="pf-body">
+              <div class="pf-meta"><span class="pf-cat">Software Engineering</span><span class="pf-num" aria-hidden="true">01</span></div>
               <h3>Enterprise Management System</h3>
               <p>Scalable enterprise software designed to automate operations and improve productivity.</p>
+              <ul class="pf-tags" aria-label="Related capabilities"><li>Enterprise Systems</li><li>Management Systems</li><li>Custom Business Software</li></ul>
+              <a class="text-link" href="services/software-development.html">Explore Software Development <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
             </div>
-          </div>
-
-          <div class="portfolio-card" data-category="cybersecurity">
-            <div class="portfolio-media">
-              <img src="images/project-cybersecurity.jpg" alt="Cybersecurity monitoring dashboard" loading="lazy">
-            </div>
-            <div class="portfolio-content">
-              <span>Cybersecurity</span>
+          </article>
+          <article class="portfolio-card pf-card" data-category="cybersecurity">
+            <div class="pf-media"><img src="images/project-cybersecurity.jpg" alt="Illustration of a cybersecurity monitoring dashboard on a laptop" width="768" height="512" loading="lazy"><span class="pf-badge">Concept project</span></div>
+            <div class="pf-body">
+              <div class="pf-meta"><span class="pf-cat">Cybersecurity</span><span class="pf-num" aria-hidden="true">02</span></div>
               <h3>Security Monitoring Platform</h3>
               <p>Advanced threat monitoring and vulnerability management for modern organizations.</p>
+              <ul class="pf-tags" aria-label="Related capabilities"><li>Security Monitoring</li><li>Vulnerability Assessment</li><li>Network Security</li></ul>
+              <a class="text-link" href="services/cybersecurity.html">Explore Cybersecurity <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
             </div>
-          </div>
-
-          <div class="portfolio-card" data-category="ai">
-            <div class="portfolio-media">
-              <img src="images/project-ai.jpg" alt="Artificial intelligence business assistant concept" loading="lazy">
-            </div>
-            <div class="portfolio-content">
-              <span>Artificial Intelligence</span>
+          </article>
+          <article class="portfolio-card pf-card" data-category="ai">
+            <div class="pf-media"><img src="images/project-ai.jpg" alt="Illustration of a dimly lit data-centre corridor representing AI infrastructure" width="768" height="512" loading="lazy"><span class="pf-badge">Concept project</span></div>
+            <div class="pf-body">
+              <div class="pf-meta"><span class="pf-cat">Artificial Intelligence</span><span class="pf-num" aria-hidden="true">03</span></div>
               <h3>AI Business Assistant</h3>
               <p>Intelligent automation platform that improves workflows and customer experience.</p>
+              <ul class="pf-tags" aria-label="Related capabilities"><li>AI Assistants</li><li>Intelligent Automation</li><li>AI Integration</li></ul>
+              <a class="text-link" href="services/artificial-intelligence.html">Explore Artificial Intelligence <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
             </div>
-          </div>
-
-          <div class="portfolio-card" data-category="cloud">
-            <div class="portfolio-media no-image"><i class="fa-solid fa-cloud" aria-hidden="true"></i></div>
-            <div class="portfolio-content">
-              <span>Cloud Solutions</span>
+          </article>
+          <article class="portfolio-card pf-card" data-category="cloud">
+            <div class="pf-media"><div class="pf-concept" role="img" aria-label="Cloud Solutions concept illustration"><span class="pf-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pf-glyph"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg></span><span class="pf-lines" aria-hidden="true"><i></i><i></i><i></i></span></div><span class="pf-badge">Concept project</span></div>
+            <div class="pf-body">
+              <div class="pf-meta"><span class="pf-cat">Cloud Solutions</span><span class="pf-num" aria-hidden="true">04</span></div>
               <h3>Cloud Migration &amp; Infrastructure</h3>
-              <p>End-to-end cloud migration and scalable infrastructure management for growing businesses.</p>
+              <p>A concept for cloud migration and scalable infrastructure management for growing businesses.</p>
+              <ul class="pf-tags" aria-label="Related capabilities"><li>Cloud Migration</li><li>Cloud Infrastructure</li><li>Infrastructure Management</li></ul>
+              <a class="text-link" href="services/cloud-solutions.html">Explore Cloud Solutions <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
             </div>
-          </div>
-
-          <div class="portfolio-card" data-category="data">
-            <div class="portfolio-media no-image"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></div>
-            <div class="portfolio-content">
-              <span>Data Analytics</span>
+          </article>
+          <article class="portfolio-card pf-card" data-category="data">
+            <div class="pf-media"><div class="pf-concept" role="img" aria-label="Data Analytics concept illustration"><span class="pf-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pf-glyph"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chart-simple"/></svg></span><span class="pf-lines" aria-hidden="true"><i></i><i></i><i></i></span></div><span class="pf-badge">Concept project</span></div>
+            <div class="pf-body">
+              <div class="pf-meta"><span class="pf-cat">Data Analytics</span><span class="pf-num" aria-hidden="true">05</span></div>
               <h3>Business Intelligence Dashboard</h3>
-              <p>Real-time dashboards and reporting tools that turn raw data into actionable business insight.</p>
+              <p>A concept for dashboards and reporting tools that turn raw data into actionable business insight.</p>
+              <ul class="pf-tags" aria-label="Related capabilities"><li>Interactive Dashboards</li><li>Data Visualization</li><li>Reporting and KPI Analysis</li></ul>
+              <a class="text-link" href="services/data-analytics.html">Explore Data Analytics <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
             </div>
-          </div>
-
-          <div class="portfolio-card" data-category="software">
-            <div class="portfolio-media no-image"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div>
-            <div class="portfolio-content">
-              <span>Software Engineering</span>
+          </article>
+          <article class="portfolio-card pf-card" data-category="software">
+            <div class="pf-media"><div class="pf-concept" role="img" aria-label="Software Engineering concept illustration"><span class="pf-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pf-glyph"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-laptop-code"/></svg></span><span class="pf-lines" aria-hidden="true"><i></i><i></i><i></i></span></div><span class="pf-badge">Concept project</span></div>
+            <div class="pf-body">
+              <div class="pf-meta"><span class="pf-cat">Software Engineering</span><span class="pf-num" aria-hidden="true">06</span></div>
               <h3>Custom Web Application</h3>
-              <p>A responsive, high-performance web application built to streamline client operations.</p>
+              <p>A concept for a responsive, high-performance web application built to streamline business operations.</p>
+              <ul class="pf-tags" aria-label="Related capabilities"><li>Web Applications</li><li>API &amp; Backend Development</li><li>Custom Business Software</li></ul>
+              <a class="text-link" href="services/software-development.html">Explore Software Development <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
             </div>
-          </div>
-
-          <div class="portfolio-card" data-category="cybersecurity">
-            <div class="portfolio-media no-image"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></div>
-            <div class="portfolio-content">
-              <span>Cybersecurity</span>
+          </article>
+          <article class="portfolio-card pf-card" data-category="cybersecurity">
+            <div class="pf-media"><div class="pf-concept" role="img" aria-label="Cybersecurity concept illustration"><span class="pf-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pf-glyph"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user-shield"/></svg></span><span class="pf-lines" aria-hidden="true"><i></i><i></i><i></i></span></div><span class="pf-badge">Concept project</span></div>
+            <div class="pf-body">
+              <div class="pf-meta"><span class="pf-cat">Cybersecurity</span><span class="pf-num" aria-hidden="true">07</span></div>
               <h3>Penetration Testing Engagement</h3>
-              <p>Comprehensive security assessment identifying and remediating critical vulnerabilities.</p>
+              <p>A concept for a security assessment that identifies vulnerabilities and guides their remediation.</p>
+              <ul class="pf-tags" aria-label="Related capabilities"><li>Penetration Testing</li><li>Vulnerability Assessment</li><li>Web Application Security</li></ul>
+              <a class="text-link" href="services/cybersecurity.html">Explore Cybersecurity <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
             </div>
-          </div>
-
-          <div class="portfolio-card" data-category="ai">
-            <div class="portfolio-media no-image"><i class="fa-solid fa-comments" aria-hidden="true"></i></div>
-            <div class="portfolio-content">
-              <span>Artificial Intelligence</span>
+          </article>
+          <article class="portfolio-card pf-card" data-category="ai">
+            <div class="pf-media"><div class="pf-concept" role="img" aria-label="Artificial Intelligence concept illustration"><span class="pf-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pf-glyph"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-comments"/></svg></span><span class="pf-lines" aria-hidden="true"><i></i><i></i><i></i></span></div><span class="pf-badge">Concept project</span></div>
+            <div class="pf-body">
+              <div class="pf-meta"><span class="pf-cat">Artificial Intelligence</span><span class="pf-num" aria-hidden="true">08</span></div>
               <h3>AI-Powered Customer Support Bot</h3>
-              <p>A machine-learning-powered chatbot that reduced customer response times significantly.</p>
+              <p>A concept for a chatbot that helps answer common customer questions and route requests.</p>
+              <ul class="pf-tags" aria-label="Related capabilities"><li>AI Chatbots</li><li>Natural Language Applications</li><li>AI Integration</li></ul>
+              <a class="text-link" href="services/artificial-intelligence.html">Explore Artificial Intelligence <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
             </div>
-          </div>
-
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ================= CTA ================= -->
-    <section id="cta">
-      <div class="container">
-        <div class="cta-box">
-          <span>Have A Project In Mind?</span>
+    <section class="cta-band on-dark">
+      <div class="container cta-inner">
+        <div>
+          <p class="eyebrow">Have a project in mind?</p>
           <h2>Let's build your next digital solution together.</h2>
           <p>Tell us about your goals and we'll help you turn them into a secure, scalable technology solution.</p>
-          <div class="cta-buttons">
-            <a href="index.html#contact" class="btn-primary">
-              Start Your Project
-              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
-            <a href="index.html#services" class="btn-secondary">Explore Services</a>
-          </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn-primary" href="index.html#contact">Start your project <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn-secondary" href="index.html#services">Explore services</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ================= Footer ================= -->
-  <footer id="footer">
+  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-column">
-          <img src="images/logo.png" alt="Visual Vertex Technology Company" class="footer-logo">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Visual Vertex Technology Company — home"><img src="images/logo.png" alt="Visual Vertex Technology Company" width="500" height="500" loading="lazy"></a>
           <p>Visual Vertex Technology Company delivers secure, scalable technology solutions that empower businesses to grow and succeed in the digital age.</p>
-          <div class="social-links">
-            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-            <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
-            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-          </div>
+          <p class="footer-slogan">Innovate. Secure. Empower.</p>
         </div>
-
-        <div class="footer-column">
-          <h3>Quick Links</h3>
+        <div class="footer-col">
+          <h3>Company</h3>
           <ul>
-            <li><a href="index.html#hero">Home</a></li>
+            <li><a href="index.html">Home</a></li>
             <li><a href="index.html#about">About</a></li>
             <li><a href="index.html#services">Services</a></li>
             <li><a href="portfolio.html">Portfolio</a></li>
             <li><a href="index.html#contact">Contact</a></li>
           </ul>
         </div>
-
-        <div class="footer-column">
+        <div class="footer-col">
           <h3>Services</h3>
-          <ul>
-            <li><a href="index.html#services">Software Development</a></li>
-            <li><a href="index.html#services">Cybersecurity</a></li>
-            <li><a href="index.html#services">Artificial Intelligence</a></li>
-            <li><a href="index.html#services">Cloud Solutions</a></li>
-            <li><a href="index.html#services">Data Analytics</a></li>
-          </ul>
+          <ul><li><a href="services/software-development.html">Software Development</a></li><li><a href="services/cybersecurity.html">Cybersecurity</a></li><li><a href="services/cloud-solutions.html">Cloud Solutions</a></li><li><a href="services/artificial-intelligence.html">Artificial Intelligence</a></li><li><a href="services/data-analytics.html">Data Analytics</a></li><li><a href="services/it-consulting.html">IT Consulting</a></li></ul>
         </div>
-
-        <div class="footer-column">
+        <div class="footer-col footer-contact-col">
           <h3>Contact</h3>
           <ul class="footer-contact">
-            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> visualvertextechnologycompany@gmail.com</li>
-            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Oyo State, Ibadan, Nigeria</li>
-            <li><i class="fa-solid fa-clock" aria-hidden="true"></i> Mon – Fri, 9:00 AM – 6:00 PM</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-envelope"/></svg><a href="mailto:visualvertextechnologycompany@gmail.com">visualvertextechnologycompany<wbr>@gmail.com</a></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-location-dot"/></svg><span>Ibadan, Oyo State, Nigeria</span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span>Mon – Fri, 9:00 AM – 6:00 PM</span></li>
           </ul>
         </div>
       </div>
-
-      <hr>
-
       <div class="footer-bottom">
         <p>&copy; 2026 Visual Vertex Technology Company. All rights reserved.</p>
-        <p>Designed &amp; developed by <strong>Visual Vertex Technology Company</strong></p>
+        <p>Designed &amp; developed by Visual Vertex Technology Company</p>
       </div>
     </div>
   </footer>
 
-  <button id="backToTop" aria-label="Back to top">
-    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
-  </button>
+  <button class="back-to-top" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up"/></svg></button>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<symbol id="i-arrow-right" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 384 512"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2 160 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol>
+<symbol id="i-chart-simple" viewBox="0 0 448 512"><path d="M160 80c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 352c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-352zM0 272c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 160c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48L0 272zM368 96l32 0c26.5 0 48 21.5 48 48l0 288c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-288c0-26.5 21.5-48 48-48z"/></symbol>
+<symbol id="i-circle-info" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l24 0 0-64-24 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l48 0c13.3 0 24 10.7 24 24l0 88 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 512 512"><path d="M256 0a256 256 0 1 1 0 512A256 256 0 1 1 256 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 640 512"><path d="M0 336c0 79.5 64.5 144 144 144l368 0c70.7 0 128-57.3 128-128c0-61.9-44-113.6-102.4-125.4c4.1-10.7 6.4-22.4 6.4-34.6c0-53-43-96-96-96c-19.7 0-38.1 6-53.3 16.2C367 64.2 315.3 32 256 32C167.6 32 96 103.6 96 192c0 2.7 .1 5.4 .2 8.1C40.2 219.8 0 273.2 0 336z"/></symbol>
+<symbol id="i-comments" viewBox="0 0 640 512"><path d="M208 352c114.9 0 208-78.8 208-176S322.9 0 208 0S0 78.8 0 176c0 38.6 14.7 74.3 39.6 103.4c-3.5 9.4-8.7 17.7-14.2 24.7c-4.8 6.2-9.7 11-13.3 14.3c-1.8 1.6-3.3 2.9-4.3 3.7c-.5 .4-.9 .7-1.1 .8l-.2 .2s0 0 0 0s0 0 0 0C1 327.2-1.4 334.4 .8 340.9S9.1 352 16 352c21.8 0 43.8-5.6 62.1-12.5c9.2-3.5 17.8-7.4 25.2-11.4C134.1 343.3 169.8 352 208 352zM448 176c0 112.3-99.1 196.9-216.5 207C255.8 457.4 336.4 512 432 512c38.2 0 73.9-8.7 104.7-23.9c7.5 4 16 7.9 25.2 11.4c18.3 6.9 40.3 12.5 62.1 12.5c6.9 0 13.1-4.5 15.2-11.1c2.1-6.6-.2-13.8-5.8-17.9c0 0 0 0 0 0s0 0 0 0l-.2-.2c-.2-.2-.6-.4-1.1-.8c-1-.8-2.5-2-4.3-3.7c-3.6-3.3-8.5-8.1-13.3-14.3c-5.5-7-10.7-15.4-14.2-24.7c24.9-29 39.6-64.7 39.6-103.4c0-92.8-84.9-168.9-192.6-175.5c.4 5.1 .6 10.3 .6 15.5z"/></symbol>
+<symbol id="i-envelope" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol>
+<symbol id="i-laptop-code" viewBox="0 0 640 512"><path d="M64 96c0-35.3 28.7-64 64-64l384 0c35.3 0 64 28.7 64 64l0 256-64 0 0-256L128 96l0 256-64 0L64 96zM0 403.2C0 392.6 8.6 384 19.2 384l601.6 0c10.6 0 19.2 8.6 19.2 19.2c0 42.4-34.4 76.8-76.8 76.8L76.8 480C34.4 480 0 445.6 0 403.2zM281 209l-31 31 31 31c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-48-48c-9.4-9.4-9.4-24.6 0-33.9l48-48c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9zM393 175l48 48c9.4 9.4 9.4 24.6 0 33.9l-48 48c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l31-31-31-31c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"/></symbol>
+<symbol id="i-location-dot" viewBox="0 0 384 512"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></symbol>
+<symbol id="i-user-shield" viewBox="0 0 640 512"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512l388.6 0c1.8 0 3.5-.2 5.3-.5c-76.3-55.1-99.8-141-103.1-200.2c-16.1-4.8-33.1-7.3-50.7-7.3l-91.4 0zm308.8-78.3l-120 48C358 277.4 352 286.2 352 296c0 63.3 25.9 168.8 134.8 214.2c5.9 2.5 12.6 2.5 18.5 0C614.1 464.8 640 359.3 640 296c0-9.8-6-18.6-15.1-22.3l-120-48c-5.7-2.3-12.1-2.3-17.8 0zM591.4 312c-3.9 50.7-27.2 116.7-95.4 149.7l0-187.8L591.4 312z"/></symbol>
+</svg>
 </body>
 </html>

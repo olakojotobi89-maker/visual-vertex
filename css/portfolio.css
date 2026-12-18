@@ -1,0 +1,449 @@
+/* =========================================================
+   Portfolio page — loaded after style.css (portfolio.html only)
+   Uses its own .pf-* classes so the homepage cards are unaffected.
+========================================================= */
+
+/* ---------- Hero ---------- */
+.pf-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(32px, 5vw, 64px);
+  background: var(--grey);
+  border-bottom: 1px solid var(--line);
+}
+
+.pf-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(13, 14, 17, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 14, 17, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+  pointer-events: none;
+}
+
+.pf-hero-grid {
+  position: relative;
+  display: grid;
+  gap: 28px;
+  align-items: end;
+}
+
+.pf-hero h1 {
+  margin-bottom: 14px;
+  font-size: clamp(2.1rem, 1.3rem + 3.4vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.028em;
+}
+
+.pf-lead {
+  max-width: 56ch;
+  font-size: var(--fs-lead);
+}
+
+.pf-stats {
+  display: flex;
+  gap: 0;
+}
+
+.pf-stats > div {
+  padding: 0 28px;
+  border-left: 1px solid #cfd4dc;
+}
+
+.pf-stats > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.pf-stats dt {
+  order: 2;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.pf-stats dd {
+  font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.pf-stats > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.pf-stats dd {
+  order: 1;
+}
+
+@media (min-width: 992px) {
+  .pf-hero-grid {
+    grid-template-columns: 1fr auto;
+    gap: 64px;
+  }
+}
+
+/* breadcrumb (same look as the service pages) */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: 6px;
+  color: #98a0ae;
+}
+
+.breadcrumb a:hover {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Section, notice, toolbar ---------- */
+.pf-section {
+  padding-block: clamp(28px, 4vw, 52px) clamp(48px, 6vw, 88px);
+}
+
+.pf-notice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: 900px;
+  margin-bottom: 28px;
+  padding: 14px 18px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted);
+  background: var(--grey);
+  border-left: 3px solid var(--red);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.pf-notice .icon {
+  margin-top: 3px;
+  font-size: 1rem;
+  color: var(--red);
+}
+
+.pf-notice strong {
+  color: var(--ink);
+}
+
+.pf-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 26px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pf-filters {
+  margin: 0;
+}
+
+/* Phones: filters scroll sideways in one row instead of wrapping into a tall block */
+@media (max-width: 639.98px) {
+  .pf-filters {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .pf-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pf-filter {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}
+
+.pf-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.pf-count {
+  min-width: 22px;
+  padding: 1px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--muted);
+  background: var(--grey);
+  border-radius: 3px;
+}
+
+.pf-filter[aria-pressed="true"] .pf-count {
+  color: var(--ink);
+  background: var(--white);
+}
+
+.pf-status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .pf-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .pf-status {
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Grid ---------- */
+.pf-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) and (max-width: 991.98px) {
+  .pf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .pf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+/* ---------- Card ---------- */
+.portfolio-card.pf-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color var(--t), box-shadow var(--t), transform var(--t);
+}
+
+.portfolio-card.pf-card:hover {
+  border-color: #c3c9d3;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.pf-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.pf-media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.pf-card:hover .pf-media > img {
+  transform: scale(1.04);
+}
+
+.pf-badge {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 2;
+  padding: 4px 9px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: rgba(13, 14, 17, 0.85);
+  border-radius: 3px;
+}
+
+/* Concept panel (projects without a screenshot): a simple wireframe motif */
+.pf-concept {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.pf-dots {
+  position: absolute;
+  right: 14px;
+  top: 16px;
+  display: flex;
+  gap: 5px;
+}
+
+.pf-dots i {
+  width: 7px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+}
+
+.pf-dots i:first-child {
+  background: var(--red-on-dark);
+}
+
+.pf-glyph {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  font-size: 2rem;
+  color: var(--red-on-dark);
+  background: rgba(255, 85, 99, 0.1);
+  border: 1px solid rgba(255, 85, 99, 0.38);
+  border-radius: var(--radius-sm);
+}
+
+.pf-lines {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.pf-lines i {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+
+.pf-lines i:nth-child(1) {
+  width: 62%;
+}
+
+.pf-lines i:nth-child(2) {
+  width: 84%;
+}
+
+.pf-lines i:nth-child(3) {
+  width: 44%;
+}
+
+/* ---------- Card body ---------- */
+.pf-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 22px 22px;
+}
+
+.pf-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.pf-cat {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.pf-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #667085;
+}
+
+.pf-body h3 {
+  margin-bottom: 8px;
+  font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+}
+
+.pf-body > p {
+  margin-bottom: 16px;
+  font-size: 0.93rem;
+}
+
+.pf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.pf-tags li {
+  padding: 4px 9px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--grey);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.pf-body .text-link {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Wide screens: horizontal cards (image left, details right) ---------- */
+@media (min-width: 992px) {
+  .portfolio-card.pf-card {
+    flex-direction: row;
+  }
+
+  .pf-media {
+    flex: 0 0 40%;
+    aspect-ratio: auto;
+    min-height: 280px;
+  }
+
+  .pf-body {
+    padding: 24px 24px 22px;
+  }
+}
