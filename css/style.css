@@ -671,9 +671,14 @@ body.menu-open {
 .hero {
   position: relative;
   overflow: hidden;
-  background: var(--grey);
+  background-color: var(--black);
+  background-image:
+    linear-gradient(rgba(13, 14, 17, 0.68), rgba(13, 14, 17, 0.68)),
+    url("../assets/images/visual.jpg");
+  background-position: center;
+  background-size: cover;
   padding-block: clamp(40px, 6vw, 88px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 /* very quiet engineering-grid texture */
@@ -692,6 +697,7 @@ body.menu-open {
 
 .hero-grid {
   position: relative;
+  z-index: 2;
   display: grid;
   gap: clamp(28px, 5vw, 56px);
   align-items: center;
@@ -702,6 +708,7 @@ body.menu-open {
 }
 
 .hero h1 {
+  color: var(--white);
   font-size: var(--fs-h1);
   font-weight: 800;
   line-height: 1.04;
@@ -721,7 +728,22 @@ body.menu-open {
   max-width: 52ch;
   margin-bottom: 28px;
   font-size: var(--fs-lead);
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero .eyebrow {
+  color: var(--red-on-dark);
+}
+
+.hero .btn-secondary {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.hero .btn-secondary:hover {
+  color: var(--black);
+  background: var(--white);
+  border-color: var(--white);
 }
 
 .hero-media {
