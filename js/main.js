@@ -13,6 +13,19 @@
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Remove stale PWA registrations/caches left by an earlier deployment.
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistrations()
+      .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
+      .catch(() => {});
+  }
+
+  if ("caches" in window) {
+    caches.keys()
+      .then((names) => Promise.all(names.map((name) => caches.delete(name))))
+      .catch(() => {});
+  }
+
   const header = document.getElementById("header");
   const menuBtn = document.querySelector(".menu-btn");
   const navLinks = document.querySelector(".nav-links");
