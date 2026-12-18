@@ -28,20 +28,26 @@ document.addEventListener("DOMContentLoaded", () => {
     body.appendChild(overlay);
   }
 
-  const closeMenu = () => {
+  const closeMenu = (restoreFocus = false) => {
     navLinks?.classList.remove("active");
     menuBtn?.classList.remove("active");
     menuBtn?.setAttribute("aria-expanded", "false");
+    menuBtn?.setAttribute("aria-label", "Open navigation");
+    navLinks?.setAttribute("aria-hidden", "true");
     overlay.classList.remove("show");
     body.classList.remove("menu-open");
+    if (restoreFocus) menuBtn?.focus();
   };
 
   const openMenu = () => {
     navLinks?.classList.add("active");
     menuBtn?.classList.add("active");
     menuBtn?.setAttribute("aria-expanded", "true");
+    menuBtn?.setAttribute("aria-label", "Close navigation");
+    navLinks?.setAttribute("aria-hidden", "false");
     overlay.classList.add("show");
     body.classList.add("menu-open");
+    navLinks?.querySelector("a")?.focus();
   };
 
   if (menuBtn && navLinks) {
@@ -50,18 +56,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMenu);
+      link.addEventListener("click", () => closeMenu(false));
     });
 
-    overlay.addEventListener("click", closeMenu);
+    overlay.addEventListener("click", () => closeMenu(true));
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeMenu();
+      if (e.key === "Escape" && navLinks.classList.contains("active")) closeMenu(true);
     });
 
     window.addEventListener("resize", () => {
       if (window.innerWidth > 991) closeMenu();
     });
+
+    if (window.innerWidth <= 991) {
+      closeMenu(false);
+    } else {
+      navLinks?.removeAttribute("aria-hidden");
+    }
   }
 
   /* -----------------------------------------------------
@@ -124,37 +136,53 @@ document.addEventListener("DOMContentLoaded", () => {
   const counters = document.querySelectorAll(".stat-card h2[data-target]");
 
   if (counters.length) {
-    const counterObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          const target = parseFloat(el.dataset.target);
-          const suffix = el.dataset.suffix || "";
-          const decimals = el.dataset.target.includes(".") ? 1 : 0;
-          const duration = 1400;
-          const start = performance.now();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-          const step = (now) => {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            const value = target * eased;
-            el.textContent = value.toFixed(decimals) + suffix;
-            if (progress < 1) {
-              requestAnimationFrame(step);
-            } else {
-              el.textContent = target.toFixed(decimals) + suffix;
-            }
-          };
+    const finishCounter = (el) => {
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || "";
+      const decimals = el.dataset.target.includes(".") ? 1 : 0;
+      el.textContent = target.toFixed(decimals) + suffix;
+    };
 
-          requestAnimationFrame(step);
-          counterObserver.unobserve(el);
-        });
-      },
-      { threshold: 0.4 }
-    );
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      counters.forEach(finishCounter);
+    } else {
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            finishCounter(el);
+            const finalText = el.textContent;
+            const target = parseFloat(el.dataset.target);
+            const suffix = el.dataset.suffix || "";
+            const decimals = el.dataset.target.includes(".") ? 1 : 0;
+            const duration = 900;
+            const start = performance.now();
 
-    counters.forEach((counter) => counterObserver.observe(counter));
+            el.textContent = suffix ? "0" + suffix : "0";
+
+            const step = (now) => {
+              const progress = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              el.textContent = (target * eased).toFixed(decimals) + suffix;
+              if (progress < 1) {
+                requestAnimationFrame(step);
+              } else {
+                el.textContent = finalText;
+              }
+            };
+
+            counterObserver.unobserve(el);
+            requestAnimationFrame(step);
+          });
+        },
+        { threshold: 0.35 }
+      );
+
+      counters.forEach((counter) => counterObserver.observe(counter));
+    }
   }
 
   /* -----------------------------------------------------
@@ -167,19 +195,23 @@ document.addEventListener("DOMContentLoaded", () => {
   if (revealTargets.length) {
     revealTargets.forEach((el) => el.classList.add("reveal"));
 
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
+    if (!("IntersectionObserver" in window)) {
+      revealTargets.forEach((el) => el.classList.add("in-view"));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
 
-    revealTargets.forEach((el) => revealObserver.observe(el));
+      revealTargets.forEach((el) => revealObserver.observe(el));
+    }
   }
 
   /* -----------------------------------------------------
@@ -241,9 +273,8 @@ document.addEventListener("DOMContentLoaded", () => {
       // Honeypot: if this hidden field got filled in, silently drop it.
       const honey = contactForm.querySelector('input[name="_honey"]');
       if (honey && honey.value) {
-        note.textContent = "Thanks — your message has been sent.";
-        note.className = "form-note success";
-        contactForm.reset();
+        note.textContent = "Submission not accepted. Please complete the form normally.";
+        note.className = "form-note error";
         return;
       }
 
@@ -289,16 +320,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (filterButtons.length && portfolioCards.length) {
     filterButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.classList.contains("active") ? "true" : "false");
       btn.addEventListener("click", () => {
-        filterButtons.forEach((b) => b.classList.remove("active"));
+        filterButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
         btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
 
         const filter = btn.dataset.filter;
-
+        let visibleCount = 0;
         portfolioCards.forEach((card) => {
           const match = filter === "all" || card.dataset.category === filter;
-          card.style.display = match ? "" : "none";
+          card.hidden = !match;
+          if (match) visibleCount += 1;
         });
+
+        const status = document.querySelector(".portfolio-filter-status") || document.createElement("p");
+        status.className = "portfolio-filter-status visually-hidden";
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+        status.textContent = `${visibleCount} projects shown`;
+        if (!status.isConnected) btn.closest(".portfolio-filter-bar")?.appendChild(status);
       });
     });
   }
